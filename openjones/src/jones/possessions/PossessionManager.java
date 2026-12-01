@@ -34,17 +34,23 @@ public class PossessionManager {
 
         public PossessionManager (PossessionManager other) {
             _rentContract = other._rentContract;
-            
-            //shallow copy possessions
-   //         _poss = new ArrayList<>(other._poss);
+
+            //deep copy possessions, keeping their runtime types
             _poss = new ArrayList<>();
-            for (Possession p: other._poss)
-                _poss.add(new Possession(p));
-            
+            for (Possession p: other._poss) {
+                Possession copy = p.deepCopy();
+                _poss.add(copy);
+                if (p == other._bestClothesPossesion) {
+                    _bestClothesPossesion = (ConsumablePossession) copy;
+                }
+            }
+
             _rentDebt = other._rentDebt;
             _nOutfits = other._nOutfits;
-            //shallow copy, since it's used only as a pointer
-            _bestClothesPossesion = other._bestClothesPossesion;        
+            //the best outfit may be worn out and no longer in the list
+            if (null == _bestClothesPossesion && null != other._bestClothesPossesion) {
+                _bestClothesPossesion = other._bestClothesPossesion.deepCopy();
+            }
         }
         
 	public Possession find(Possession newPos) {
