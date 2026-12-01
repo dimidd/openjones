@@ -145,8 +145,11 @@ public class Game {
      */
     public boolean endTurn() {
 
-        checkVictory();
-        _curPlayer = getNextPlayer();        
+        // once the game is over, keep the victory announcements and the victors as they are
+        if (_hasEnded || checkVictory()) {
+            return true;
+        }
+        _curPlayer = getNextPlayer();
         _curPlayer.startWeek();
         changeEconomy();
         updateAnnouncements();
