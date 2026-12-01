@@ -22,4 +22,13 @@ public class RentPossession extends ConsumablePossession {
     public RentPossession(Possession possession) {
         this(possession._units, (WeekOfRent)possession._commodity);
     }
+
+    @Override
+    public RentPossession deepCopy() {
+        RentPossession result = new RentPossession(_units, (WeekOfRent) _commodity.deepCopy());
+        result.setConsumed(getConsumed());
+        result.setIsAutoConsmuptionOn(isIsAutoConsmuptionOn());
+
+        return result;
+    }
 }

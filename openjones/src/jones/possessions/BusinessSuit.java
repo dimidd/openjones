@@ -16,4 +16,13 @@ public class BusinessSuit extends Clothes {
         super(BASE_VALUE,"Business Suit",3);
     }
 
+    @Override
+    public BusinessSuit deepCopy() {
+        BusinessSuit result = new BusinessSuit();
+        result._unitValue = _unitValue;
+        result._level = _level;
+
+        return result;
+    }
+
 }

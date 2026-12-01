@@ -69,7 +69,8 @@ public abstract class PurchaseAction extends Action {
     @Override
     protected void doAction(PlayerState player) {
         player.affectCash(-_possession.worth());
-        player.getPossessions().add(_possession);
+        // _possession is a template owned by the store or action: give the player a copy
+        player.getPossessions().add(_possession.deepCopy());
         purchaseEffects(player);
     }
 

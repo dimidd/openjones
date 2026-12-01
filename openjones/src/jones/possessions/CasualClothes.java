@@ -14,5 +14,14 @@ public class CasualClothes extends Clothes {
     public CasualClothes () {
         super(BASE_VALUE,"Casual Clothes",1);
     }
-    
+
+    @Override
+    public CasualClothes deepCopy() {
+        CasualClothes result = new CasualClothes();
+        result._unitValue = _unitValue;
+        result._level = _level;
+
+        return result;
+    }
+
 }
