@@ -56,11 +56,12 @@ public class Goals {
         double careerGoalMetPercent    = careerScore(career, ps);
         double educationGoalMetPercent = educationScore(education);
    
-        boolean wealthGoalMet    = wealthGoalMetPercent >= _wealth;
-        boolean healthGoalMet    = healthGoalMetPercent >= _health;
-        boolean happinessGoalMet = happinessGoalMetPercent >= _happiness;
-        boolean careerGoalMet    = careerGoalMetPercent >= _career;
-        boolean educationGoalMet = educationGoalMetPercent >= _education;
+        // the scores are already percentages of the goals, capped at MAX_MEASURE_SCORE
+        boolean wealthGoalMet    = wealthGoalMetPercent >= MAX_MEASURE_SCORE;
+        boolean healthGoalMet    = healthGoalMetPercent >= MAX_MEASURE_SCORE;
+        boolean happinessGoalMet = happinessGoalMetPercent >= MAX_MEASURE_SCORE;
+        boolean careerGoalMet    = careerGoalMetPercent >= MAX_MEASURE_SCORE;
+        boolean educationGoalMet = educationGoalMetPercent >= MAX_MEASURE_SCORE;
         
         return wealthGoalMet && healthGoalMet && happinessGoalMet && careerGoalMet && educationGoalMet;          
     }
